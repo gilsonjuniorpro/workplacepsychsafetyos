@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Workplace Psych Safety OS</string>
+    <string name="shell_placeholder_title">Workplace Psych Safety OS</string>
+    <string name="shell_placeholder_body">Phase 1 offline demo shell. Role selection and pulse flows come next.</string>
+</resources>
