@@ -1,25 +1,86 @@
 package com.workplacepsychsafetyos.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.workplacepsychsafetyos.feature.shell.ShellHomeRoute as ShellHomeScreen
+import com.workplacepsychsafetyos.core.demo.DemoSessionViewModel
+import com.workplacepsychsafetyos.core.demo.domain.DemoProfile
+import com.workplacepsychsafetyos.feature.profileselection.ProfileSelectionRoute
+import com.workplacepsychsafetyos.feature.rolehub.RoleHubRoute
 
 @Composable
 fun WpsoNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
+    sessionViewModel: DemoSessionViewModel = hiltViewModel(),
 ) {
+    val sessionState by sessionViewModel.uiState.collectAsStateWithLifecycle()
+    var didRestoreNavigation by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(sessionState.isLoading, sessionState.activeProfile, didRestoreNavigation) {
+        if (sessionState.isLoading || didRestoreNavigation) return@LaunchedEffect
+        val profile = sessionState.activeProfile ?: return@LaunchedEffect
+        navController.navigateToProfileHub(profile)
+        didRestoreNavigation = true
+    }
+
+    fun navigateToProfile(profile: DemoProfile) {
+        didRestoreNavigation = true
+        navController.navigateToProfileHub(profile)
+    }
+
+    fun switchProfile() {
+        sessionViewModel.clearProfile()
+        didRestoreNavigation = true
+        navController.navigate(ProfileSelectionRoute) {
+            popUpTo(ProfileSelectionRoute) {
+                inclusive = true
+            }
+            launchSingleTop = true
+        }
+    }
+
     NavHost(
         navController = navController,
-        startDestination = ShellHomeRoute,
+        startDestination = ProfileSelectionRoute,
         modifier = modifier,
     ) {
-        composable<ShellHomeRoute> {
-            ShellHomeScreen()
+        composable<ProfileSelectionRoute> {
+            ProfileSelectionRoute(onProfileChosen = ::navigateToProfile)
+        }
+        composable<EmployeeHubRoute> {
+            RoleHubRoute(
+                profile = DemoProfile.EMPLOYEE,
+                onSwitchProfile = ::switchProfile,
+            )
+        }
+        composable<ManagerHubRoute> {
+            RoleHubRoute(
+                profile = DemoProfile.MANAGER,
+                onSwitchProfile = ::switchProfile,
+            )
+        }
+        composable<HrHubRoute> {
+            RoleHubRoute(
+                profile = DemoProfile.HR,
+                onSwitchProfile = ::switchProfile,
+            )
+        }
+        composable<LegalHubRoute> {
+            RoleHubRoute(
+                profile = DemoProfile.LEGAL,
+                onSwitchProfile = ::switchProfile,
+            )
         }
     }
 }
