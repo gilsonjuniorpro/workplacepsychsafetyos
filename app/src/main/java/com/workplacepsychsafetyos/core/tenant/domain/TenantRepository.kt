@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.Flow
 interface TenantRepository {
     val tenants: Flow<List<DemoTenant>>
 
+    val teams: Flow<List<DemoTeam>>
+
     fun observeTeams(tenantId: String): Flow<List<DemoTeam>>
 
     suspend fun getTenant(tenantId: String): DemoTenant?

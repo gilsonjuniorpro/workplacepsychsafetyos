@@ -18,6 +18,8 @@ class InMemoryTenantRepository @Inject constructor() : TenantRepository {
 
     override val tenants: Flow<List<DemoTenant>> = seededTenants.asStateFlow()
 
+    override val teams: Flow<List<DemoTeam>> = seededTeams.asStateFlow()
+
     override fun observeTeams(tenantId: String): Flow<List<DemoTeam>> =
         seededTeams.map { teams -> teams.filter { it.tenantId == tenantId } }
 
