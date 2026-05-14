@@ -6,7 +6,7 @@ import com.workplacepsychsafetyos.core.pulse.domain.PulseDue
 import com.workplacepsychsafetyos.core.pulse.domain.PulseRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,16 +21,16 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
         teamId: String,
         employeeId: String,
     ): Flow<PulseDue?> =
-        campaigns.map { all ->
+        combine(campaigns, submissions) { all, submitted ->
             val open = all.firstOrNull {
                 it.tenantId == tenantId &&
                     it.teamId == teamId &&
                     it.status == PulseCampaignStatus.OPEN
-            } ?: return@map null
+            } ?: return@combine null
             val key = submissionKey(employeeId, open.id)
             PulseDue(
                 campaign = open,
-                alreadySubmitted = key in submissions.value,
+                alreadySubmitted = key in submitted,
             )
         }
 

@@ -17,6 +17,13 @@
     <string name="demo_org_snapshot_body">%1$s · %2$s · headcount %3$s · k=%4$d · retention %5$d days\nTeam: %6$s (%7$d people)</string>
     <string name="employee_hub_title">Employee experience</string>
     <string name="employee_hub_supporting">Coming next: anonymous pulse check-ins, personal history, and raise-a-concern status.</string>
+    <string name="employee_home_supporting">Submit anonymous pulses for your team campaign. Personal history and concerns come next.</string>
+    <string name="employee_pulse_due_loading">Loading pulse due card</string>
+    <string name="employee_pulse_due_empty">No open pulse campaign for this team right now.</string>
+    <string name="employee_pulse_due_title">Pulse due</string>
+    <string name="employee_pulse_due_body">%1$s · %2$s</string>
+    <string name="employee_pulse_due_submitted">You already submitted: %1$s</string>
+    <string name="action_start_pulse">Start anonymous pulse</string>
     <string name="manager_hub_title">Manager experience</string>
     <string name="manager_hub_supporting">Coming next: team aggregates with k-anonymity, campaigns, and coaching playbooks.</string>
     <string name="hr_hub_title">HR experience</string>
