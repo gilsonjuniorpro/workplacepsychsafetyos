@@ -73,6 +73,9 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
         submissionKeys.value = submissionKeys.value + key
         return PulseSubmitResult.Success(submission.id)
     }
+
+    private fun submissionKey(employeeId: String, campaignId: String): String =
+        "$employeeId::$campaignId"
 }
 
 internal data class StoredPulseSubmission(
