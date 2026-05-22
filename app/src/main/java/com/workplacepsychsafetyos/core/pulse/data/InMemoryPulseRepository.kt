@@ -1,9 +1,14 @@
 package com.workplacepsychsafetyos.core.pulse.data
 
+import com.workplacepsychsafetyos.core.pulse.domain.LikertScore
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaign
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaignStatus
 import com.workplacepsychsafetyos.core.pulse.domain.PulseDue
+import com.workplacepsychsafetyos.core.pulse.domain.PulseMode
 import com.workplacepsychsafetyos.core.pulse.domain.PulseRepository
+import com.workplacepsychsafetyos.core.pulse.domain.PulseSubmissionDraft
+import com.workplacepsychsafetyos.core.pulse.domain.PulseSubmitResult
+import com.workplacepsychsafetyos.core.pulse.domain.PulseTopic
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -14,14 +19,15 @@ import javax.inject.Singleton
 class InMemoryPulseRepository @Inject constructor() : PulseRepository {
 
     private val campaigns = MutableStateFlow(PulseSeeds.campaigns)
-    private val submissions = MutableStateFlow(emptySet<String>())
+    private val submissionKeys = MutableStateFlow(emptySet<String>())
+    private val storedSubmissions = MutableStateFlow<List<StoredPulseSubmission>>(emptyList())
 
     override fun observePulseDue(
         tenantId: String,
         teamId: String,
         employeeId: String,
     ): Flow<PulseDue?> =
-        combine(campaigns, submissions) { all, submitted ->
+        combine(campaigns, submissionKeys) { all, submitted ->
             val open = all.firstOrNull {
                 it.tenantId == tenantId &&
                     it.teamId == teamId &&
@@ -34,13 +40,52 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
             )
         }
 
-    internal fun markSubmitted(employeeId: String, campaignId: String) {
-        submissions.value = submissions.value + submissionKey(employeeId, campaignId)
-    }
+    override suspend fun submitPulse(draft: PulseSubmissionDraft): PulseSubmitResult {
+        val campaign = campaigns.value.firstOrNull { it.id == draft.campaignId }
+            ?: return PulseSubmitResult.CampaignNotFound
+        if (campaign.status != PulseCampaignStatus.OPEN) {
+            return PulseSubmitResult.CampaignClosed
+        }
 
-    private fun submissionKey(employeeId: String, campaignId: String): String =
-        "$employeeId::$campaignId"
+        val key = submissionKey(draft.employeeId, draft.campaignId)
+        val existing = storedSubmissions.value.firstOrNull {
+            it.idempotencyKey == key
+        }
+        if (existing != null) {
+            return PulseSubmitResult.AlreadySubmitted(existing.id)
+        }
+
+        val suppressedFreeText =
+            if (draft.mode == PulseMode.ANONYMOUS) null else draft.freeText?.takeIf { it.isNotBlank() }
+        val submission = StoredPulseSubmission(
+            id = "pulse-${storedSubmissions.value.size + 1}",
+            idempotencyKey = key,
+            tenantId = draft.tenantId,
+            teamId = draft.teamId,
+            campaignId = draft.campaignId,
+            mode = draft.mode,
+            // Anonymous submissions omit employee identity from stored projections.
+            employeeId = if (draft.mode == PulseMode.ANONYMOUS) null else draft.employeeId,
+            scores = draft.scores,
+            freeText = suppressedFreeText,
+        )
+        storedSubmissions.value = storedSubmissions.value + submission
+        submissionKeys.value = submissionKeys.value + key
+        return PulseSubmitResult.Success(submission.id)
+    }
 }
+
+internal data class StoredPulseSubmission(
+    val id: String,
+    val idempotencyKey: String,
+    val tenantId: String,
+    val teamId: String,
+    val campaignId: String,
+    val mode: PulseMode,
+    val employeeId: String?,
+    val scores: Map<PulseTopic, LikertScore>,
+    val freeText: String?,
+)
 
 internal object PulseSeeds {
     val campaigns: List<PulseCampaign> = listOf(
