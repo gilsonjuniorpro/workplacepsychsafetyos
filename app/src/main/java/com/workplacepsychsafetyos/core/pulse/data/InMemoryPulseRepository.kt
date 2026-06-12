@@ -1,6 +1,7 @@
 package com.workplacepsychsafetyos.core.pulse.data
 
 import com.workplacepsychsafetyos.core.pulse.domain.LikertScore
+import com.workplacepsychsafetyos.core.pulse.domain.PersonalPulseHistoryItem
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaign
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaignStatus
 import com.workplacepsychsafetyos.core.pulse.domain.PulseDue
@@ -40,6 +41,29 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
             )
         }
 
+    override fun observePersonalHistory(
+        tenantId: String,
+        employeeId: String,
+    ): Flow<List<PersonalPulseHistoryItem>> =
+        combine(campaigns, storedSubmissions) { allCampaigns, submissions ->
+            val titles = allCampaigns.associate { it.id to it.title }
+            submissions
+                .filter {
+                    it.tenantId == tenantId && it.submitterEmployeeId == employeeId
+                }
+                .map { stored ->
+                    val avg = stored.scores.values.map { it.value }.average()
+                    PersonalPulseHistoryItem(
+                        submissionId = stored.id,
+                        campaignId = stored.campaignId,
+                        campaignTitle = titles[stored.campaignId] ?: stored.campaignId,
+                        mode = stored.mode,
+                        averageScore = avg,
+                    )
+                }
+                .reversed()
+        }
+
     override suspend fun submitPulse(draft: PulseSubmissionDraft): PulseSubmitResult {
         val campaign = campaigns.value.firstOrNull { it.id == draft.campaignId }
             ?: return PulseSubmitResult.CampaignNotFound
@@ -64,8 +88,10 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
             teamId = draft.teamId,
             campaignId = draft.campaignId,
             mode = draft.mode,
-            // Anonymous submissions omit employee identity from stored projections.
+            // Anonymous submissions omit employee identity from manager projections.
             employeeId = if (draft.mode == PulseMode.ANONYMOUS) null else draft.employeeId,
+            // Private submitter key powers personal history only.
+            submitterEmployeeId = draft.employeeId,
             scores = draft.scores,
             freeText = suppressedFreeText,
         )
@@ -86,6 +112,7 @@ internal data class StoredPulseSubmission(
     val campaignId: String,
     val mode: PulseMode,
     val employeeId: String?,
+    val submitterEmployeeId: String,
     val scores: Map<PulseTopic, LikertScore>,
     val freeText: String?,
 )
