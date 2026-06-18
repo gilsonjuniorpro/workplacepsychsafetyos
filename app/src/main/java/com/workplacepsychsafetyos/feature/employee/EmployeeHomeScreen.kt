@@ -26,6 +26,7 @@ import com.workplacepsychsafetyos.R
 fun EmployeeHomeRoute(
     onSwitchProfile: () -> Unit,
     onStartPulse: (campaignId: String) -> Unit = {},
+    onOpenHistory: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: EmployeeHomeViewModel = hiltViewModel(),
 ) {
@@ -34,6 +35,7 @@ fun EmployeeHomeRoute(
         uiState = uiState,
         onSwitchProfile = onSwitchProfile,
         onStartPulse = onStartPulse,
+        onOpenHistory = onOpenHistory,
         modifier = modifier,
     )
 }
@@ -43,9 +45,11 @@ fun EmployeeHomeScreen(
     uiState: EmployeeHomeUiState,
     onSwitchProfile: () -> Unit,
     onStartPulse: (campaignId: String) -> Unit,
+    onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val switchLabel = stringResource(R.string.action_switch_demo_profile)
+    val historyLabel = stringResource(R.string.action_open_pulse_history)
 
     Column(
         modifier = modifier
@@ -118,6 +122,14 @@ fun EmployeeHomeScreen(
             }
         }
 
+        OutlinedButton(
+            onClick = onOpenHistory,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = historyLabel },
+        ) {
+            Text(text = historyLabel)
+        }
         OutlinedButton(
             onClick = onSwitchProfile,
             modifier = Modifier
