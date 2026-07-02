@@ -106,7 +106,7 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
         "$employeeId::$campaignId"
 }
 
-internal data class StoredPulseSubmission(
+data class StoredPulseSubmission(
     val id: String,
     val idempotencyKey: String,
     val tenantId: String,
