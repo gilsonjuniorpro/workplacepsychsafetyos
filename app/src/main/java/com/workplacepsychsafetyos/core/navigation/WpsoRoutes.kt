@@ -36,3 +36,6 @@ fun NavController.navigateToProfileHub(profile: DemoProfile) {
         DemoProfile.LEGAL -> navigate(LegalHubRoute) { launchSingleTop = true }
     }
 }
+
+@Serializable
+data object RaiseConcernRoute
