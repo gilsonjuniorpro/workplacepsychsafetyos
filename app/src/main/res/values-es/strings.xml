@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Workplace Psych Safety OS</string>
+    <string name="demo_profile_headline">Elija el perfil de demostración</string>
+    <string name="demo_profile_supporting">Cambie entre Employee, Manager, HR y Legal. El último perfil se guarda en este dispositivo.</string>
+    <string name="demo_profile_employee">Employee</string>
+    <string name="demo_profile_manager">Manager</string>
+    <string name="demo_profile_hr">HR</string>
+    <string name="demo_profile_legal">Legal</string>
+    <string name="demo_profile_loading">Cargando perfil de demostración</string>
+    <string name="action_switch_demo_profile">Cambiar perfil de demostración</string>
+    <string name="action_cycle_demo_tenant">Cambiar tenant de demostración</string>
+    <string name="action_reset_demo">Restablecer demostración</string>
+    <string name="employee_hub_title">Experiencia Employee</string>
+    <string name="manager_hub_title">Experiencia Manager</string>
+    <string name="hr_hub_title">Experiencia HR</string>
+    <string name="legal_hub_title">Experiencia Legal</string>
+    <string name="action_start_pulse">Iniciar pulse anónimo</string>
+    <string name="action_submit_anonymous_pulse">Enviar pulse anónimo</string>
+    <string name="action_back">Atrás</string>
+    <string name="pulse_checkin_title">Check-in de pulse anónimo</string>
+    <string name="manager_aggregation_below_k">Aún no hay suficientes respuestas (%1$d de k=%2$d). Las métricas permanecen ocultas.</string>
+</resources>
