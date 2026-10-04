@@ -73,4 +73,8 @@
     <string name="concern_narrative_label">What happened?</string>
     <string name="action_submit_concern">Submit concern</string>
     <string name="action_raise_concern">Raise a concern</string>
+    <string name="about_title">About this demo</string>
+    <string name="about_disclaimer">Educational demo only. Not a medical, legal, or compliance product. Not for real workplace investigations or clinical use.</string>
+    <string name="about_presentation_script">Live loop: Employee anonymous pulse → Manager aggregates/k-threshold → escalate to HR case → Legal hold → export audit pack → cycle language → reset demo.</string>
+    <string name="action_open_about">About / presentation script</string>
 </resources>
