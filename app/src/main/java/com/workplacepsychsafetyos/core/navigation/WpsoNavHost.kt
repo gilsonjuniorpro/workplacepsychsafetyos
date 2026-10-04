@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.workplacepsychsafetyos.core.demo.DemoSessionViewModel
 import com.workplacepsychsafetyos.core.demo.domain.DemoProfile
+import com.workplacepsychsafetyos.feature.about.AboutRoute as AboutScreen
 import com.workplacepsychsafetyos.feature.employee.EmployeeHomeRoute
 import com.workplacepsychsafetyos.feature.employee.concern.RaiseConcernRoute as RaiseConcernScreen
 import com.workplacepsychsafetyos.feature.employee.history.PulseHistoryRoute as PulseHistoryScreen
@@ -63,6 +64,9 @@ fun WpsoNavHost(
         startDestination = ProfileSelectionRoute,
         modifier = modifier,
     ) {
+        composable<AboutRoute> {
+            AboutScreen(onBack = { navController.popBackStack() })
+        }
         composable<ProfileSelectionRoute> {
             ProfileSelectionRoute(onProfileChosen = ::navigateToProfile)
         }
