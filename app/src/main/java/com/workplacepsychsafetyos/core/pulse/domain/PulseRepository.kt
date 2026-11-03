@@ -15,3 +15,5 @@ interface PulseRepository {
 
     suspend fun submitPulse(draft: PulseSubmissionDraft): PulseSubmitResult
 }
+
+    suspend fun closeCampaign(campaignId: String): CampaignCommandResult
