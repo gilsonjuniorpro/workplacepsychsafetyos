@@ -1,10 +1,9 @@
 package com.workplacepsychsafetyos.core.pulse.data
 
+import com.workplacepsychsafetyos.core.pulse.domain.CampaignCommandResult
 import com.workplacepsychsafetyos.core.pulse.domain.LikertScore
 import com.workplacepsychsafetyos.core.pulse.domain.PersonalPulseHistoryItem
-import com.workplacepsychsafetyos.core.pulse.domain.CampaignCommandResult
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaign
-import com.workplacepsychsafetyos.core.pulse.domain.CampaignCommandResult
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaignStatus
 import com.workplacepsychsafetyos.core.pulse.domain.PulseDue
 import com.workplacepsychsafetyos.core.pulse.domain.PulseMode

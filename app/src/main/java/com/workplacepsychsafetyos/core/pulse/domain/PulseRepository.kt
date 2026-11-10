@@ -14,6 +14,6 @@ interface PulseRepository {
     ): Flow<List<PersonalPulseHistoryItem>>
 
     suspend fun submitPulse(draft: PulseSubmissionDraft): PulseSubmitResult
-}
 
     suspend fun closeCampaign(campaignId: String): CampaignCommandResult
+}
