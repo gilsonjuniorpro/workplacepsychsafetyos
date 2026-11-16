@@ -30,6 +30,7 @@ import com.workplacepsychsafetyos.core.demo.domain.DemoProfile
 @Composable
 fun ProfileSelectionRoute(
     onProfileChosen: (DemoProfile) -> Unit,
+    onOpenAbout: () -> Unit = {},
     viewModel: ProfileSelectionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -41,6 +42,7 @@ fun ProfileSelectionRoute(
             onProfileChosen(profile)
         },
         onResetDemo = viewModel::onResetDemo,
+        onOpenAbout = onOpenAbout,
     )
 }
 
@@ -49,8 +51,10 @@ fun ProfileSelectionScreen(
     uiState: ProfileSelectionUiState,
     onProfileClick: (DemoProfile) -> Unit,
     onResetDemo: () -> Unit,
+    onOpenAbout: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val aboutLabel = stringResource(R.string.action_open_about)
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -73,6 +77,14 @@ fun ProfileSelectionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onOpenAbout,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = aboutLabel },
+        ) {
+            Text(text = aboutLabel)
+        }
         OutlinedButton(
             onClick = onResetDemo,
             modifier = Modifier.fillMaxWidth(),
