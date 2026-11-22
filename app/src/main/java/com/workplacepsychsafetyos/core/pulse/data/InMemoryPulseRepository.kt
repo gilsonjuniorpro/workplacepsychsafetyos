@@ -1,5 +1,6 @@
 package com.workplacepsychsafetyos.core.pulse.data
 
+import com.workplacepsychsafetyos.core.pulse.domain.CampaignCommandResult
 import com.workplacepsychsafetyos.core.pulse.domain.LikertScore
 import com.workplacepsychsafetyos.core.pulse.domain.PersonalPulseHistoryItem
 import com.workplacepsychsafetyos.core.pulse.domain.PulseCampaign
@@ -104,7 +105,17 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
 
     private fun submissionKey(employeeId: String, campaignId: String): String =
         "$employeeId::$campaignId"
+
+    override suspend fun closeCampaign(campaignId: String): CampaignCommandResult {
+        val current = campaigns.value.firstOrNull { it.id == campaignId } ?: return CampaignCommandResult.NotFound
+        if (current.status == PulseCampaignStatus.CLOSED) return CampaignCommandResult.AlreadyClosed
+        campaigns.value = campaigns.value.map {
+            if (it.id == campaignId) it.copy(status = PulseCampaignStatus.CLOSED) else it
+        }
+        return CampaignCommandResult.Success
+    }
 }
+
 
 data class StoredPulseSubmission(
     val id: String,
