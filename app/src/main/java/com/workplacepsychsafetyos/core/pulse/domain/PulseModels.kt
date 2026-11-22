@@ -17,6 +17,48 @@ enum class PulseCampaignStatus {
     CLOSED,
 }
 
+enum class PulseMode {
+    ANONYMOUS,
+    CONFIDENTIAL,
+    IDENTIFIED,
+}
+
+enum class PulseTopic {
+    INCLUSION,
+    SPEAK_UP_SAFETY,
+    WORKLOAD_BURNOUT,
+    MANAGER_SUPPORT,
+    HARASSMENT_CLIMATE,
+    RETALIATION_FEAR,
+}
+
+/**
+ * Likert score constrained to 1–5 for pulse topics.
+ */
+@JvmInline
+value class LikertScore(val value: Int) {
+    init {
+        require(value in 1..5) { "Likert score must be between 1 and 5" }
+    }
+}
+
+data class PulseSubmissionDraft(
+    val tenantId: String,
+    val teamId: String,
+    val campaignId: String,
+    val employeeId: String,
+    val mode: PulseMode,
+    val scores: Map<PulseTopic, LikertScore>,
+    val freeText: String? = null,
+)
+
+sealed class PulseSubmitResult {
+    data class Success(val submissionId: String) : PulseSubmitResult()
+    data class AlreadySubmitted(val submissionId: String) : PulseSubmitResult()
+    data object CampaignClosed : PulseSubmitResult()
+    data object CampaignNotFound : PulseSubmitResult()
+}
+
 /**
  * Personal due-pulse projection for the employee home card.
  */

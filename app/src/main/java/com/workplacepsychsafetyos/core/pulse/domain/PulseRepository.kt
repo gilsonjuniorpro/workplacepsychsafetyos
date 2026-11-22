@@ -7,4 +7,6 @@ import kotlinx.coroutines.flow.Flow
  */
 interface PulseRepository {
     fun observePulseDue(tenantId: String, teamId: String, employeeId: String): Flow<PulseDue?>
+
+    suspend fun submitPulse(draft: PulseSubmissionDraft): PulseSubmitResult
 }
