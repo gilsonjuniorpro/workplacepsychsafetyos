@@ -49,4 +49,10 @@
     <string name="hr_hub_supporting">Coming next: risk queues, case intake, action plans, and employee-safe updates.</string>
     <string name="legal_hub_title">Legal experience</string>
     <string name="legal_hub_supporting">Coming next: escalated cases, legal hold, and audit pack export stubs.</string>
+    <string name="manager_dashboard_supporting">Team aggregates only. Identities stay hidden under anonymity rules.</string>
+    <string name="manager_aggregation_below_k">Not enough responses yet (%1$d of k=%2$d). Metrics stay hidden.</string>
+    <string name="manager_aggregation_ready">Team response count %1$d · average score %2$s</string>
+    <string name="manager_aggregation_empty">No aggregation available.</string>
+    <string name="manager_signals_empty">No elevated risk signals for this team.</string>
+    <string name="manager_signal_row">%1$s · %2$s · %3$s</string>
 </resources>
