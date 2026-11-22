@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import com.workplacepsychsafetyos.core.demo.DemoSessionViewModel
 import com.workplacepsychsafetyos.core.demo.domain.DemoProfile
 import com.workplacepsychsafetyos.feature.employee.EmployeeHomeRoute
+import com.workplacepsychsafetyos.feature.employee.history.PulseHistoryRoute as PulseHistoryScreen
 import com.workplacepsychsafetyos.feature.employee.pulse.PulseCheckInRoute as PulseCheckInScreen
 import com.workplacepsychsafetyos.feature.profileselection.ProfileSelectionRoute
 import com.workplacepsychsafetyos.feature.rolehub.RoleHubRoute
@@ -66,6 +67,9 @@ fun WpsoNavHost(
                 onStartPulse = { campaignId ->
                     navController.navigate(PulseCheckInRoute(campaignId))
                 },
+                onOpenHistory = {
+                    navController.navigate(PulseHistoryRoute)
+                },
             )
         }
         composable<PulseCheckInRoute> {
@@ -76,6 +80,11 @@ fun WpsoNavHost(
                 onBack = {
                     navController.popBackStack()
                 },
+            )
+        }
+        composable<PulseHistoryRoute> {
+            PulseHistoryScreen(
+                onBack = { navController.popBackStack() },
             )
         }
         composable<ManagerHubRoute> {

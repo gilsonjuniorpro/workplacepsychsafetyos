@@ -37,6 +37,12 @@
     <string name="action_back">Back</string>
     <string name="pulse_submit_error_closed">This campaign is closed.</string>
     <string name="pulse_submit_error_missing">Campaign not found for this demo tenant.</string>
+    <string name="action_open_pulse_history">Open personal pulse history</string>
+    <string name="pulse_history_title">Personal pulse history</string>
+    <string name="pulse_history_supporting">Only your submissions appear here. Peers stay hidden.</string>
+    <string name="pulse_history_loading">Loading personal pulse history</string>
+    <string name="pulse_history_empty">No personal pulse submissions yet.</string>
+    <string name="pulse_history_row">%1$s · %2$s · avg %3$s</string>
     <string name="manager_hub_title">Manager experience</string>
     <string name="manager_hub_supporting">Coming next: team aggregates with k-anonymity, campaigns, and coaching playbooks.</string>
     <string name="hr_hub_title">HR experience</string>
