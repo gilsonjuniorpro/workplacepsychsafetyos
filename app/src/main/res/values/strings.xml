@@ -2,4 +2,21 @@
     <string name="app_name">Workplace Psych Safety OS</string>
     <string name="shell_placeholder_title">Workplace Psych Safety OS</string>
     <string name="shell_placeholder_body">Phase 1 offline demo shell. Role selection and pulse flows come next.</string>
+    <string name="demo_profile_headline">Choose a demo profile</string>
+    <string name="demo_profile_supporting">Switch between Employee, Manager, HR, and Legal. The last profile is saved on this device.</string>
+    <string name="demo_profile_employee">Employee</string>
+    <string name="demo_profile_manager">Manager</string>
+    <string name="demo_profile_hr">HR</string>
+    <string name="demo_profile_legal">Legal</string>
+    <string name="demo_profile_loading">Loading demo profile</string>
+    <string name="action_switch_demo_profile">Switch demo profile</string>
+    <string name="action_reset_demo">Reset demonstration</string>
+    <string name="employee_hub_title">Employee experience</string>
+    <string name="employee_hub_supporting">Coming next: anonymous pulse check-ins, personal history, and raise-a-concern status.</string>
+    <string name="manager_hub_title">Manager experience</string>
+    <string name="manager_hub_supporting">Coming next: team aggregates with k-anonymity, campaigns, and coaching playbooks.</string>
+    <string name="hr_hub_title">HR experience</string>
+    <string name="hr_hub_supporting">Coming next: risk queues, case intake, action plans, and employee-safe updates.</string>
+    <string name="legal_hub_title">Legal experience</string>
+    <string name="legal_hub_supporting">Coming next: escalated cases, legal hold, and audit pack export stubs.</string>
 </resources>
