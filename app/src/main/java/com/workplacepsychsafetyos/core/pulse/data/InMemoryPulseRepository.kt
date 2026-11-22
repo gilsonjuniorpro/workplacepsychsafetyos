@@ -23,6 +23,8 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
     private val submissionKeys = MutableStateFlow(emptySet<String>())
     private val storedSubmissions = MutableStateFlow<List<StoredPulseSubmission>>(emptyList())
 
+    fun observeStoredSubmissions(): Flow<List<StoredPulseSubmission>> = storedSubmissions
+
     override fun observePulseDue(
         tenantId: String,
         teamId: String,
@@ -104,7 +106,7 @@ class InMemoryPulseRepository @Inject constructor() : PulseRepository {
         "$employeeId::$campaignId"
 }
 
-internal data class StoredPulseSubmission(
+data class StoredPulseSubmission(
     val id: String,
     val idempotencyKey: String,
     val tenantId: String,
