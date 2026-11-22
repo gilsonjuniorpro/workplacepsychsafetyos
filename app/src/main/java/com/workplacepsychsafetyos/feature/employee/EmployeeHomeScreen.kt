@@ -27,6 +27,7 @@ fun EmployeeHomeRoute(
     onSwitchProfile: () -> Unit,
     onStartPulse: (campaignId: String) -> Unit = {},
     onOpenHistory: () -> Unit = {},
+    onRaiseConcern: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: EmployeeHomeViewModel = hiltViewModel(),
 ) {
@@ -36,6 +37,7 @@ fun EmployeeHomeRoute(
         onSwitchProfile = onSwitchProfile,
         onStartPulse = onStartPulse,
         onOpenHistory = onOpenHistory,
+        onRaiseConcern = onRaiseConcern,
         modifier = modifier,
     )
 }
@@ -46,10 +48,12 @@ fun EmployeeHomeScreen(
     onSwitchProfile: () -> Unit,
     onStartPulse: (campaignId: String) -> Unit,
     onOpenHistory: () -> Unit,
+    onRaiseConcern: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val switchLabel = stringResource(R.string.action_switch_demo_profile)
     val historyLabel = stringResource(R.string.action_open_pulse_history)
+    val concernLabel = stringResource(R.string.action_raise_concern)
 
     Column(
         modifier = modifier
@@ -122,6 +126,14 @@ fun EmployeeHomeScreen(
             }
         }
 
+        OutlinedButton(
+            onClick = onRaiseConcern,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = concernLabel },
+        ) {
+            Text(text = concernLabel)
+        }
         OutlinedButton(
             onClick = onOpenHistory,
             modifier = Modifier

@@ -68,4 +68,9 @@
     <string name="legal_case_row">%1$s · legalHold=%2$s</string>
     <string name="action_apply_legal_hold">Apply legal hold</string>
     <string name="action_release_legal_hold">Release legal hold</string>
+    <string name="concern_title">Raise a concern</string>
+    <string name="concern_supporting">Anonymous by default in this demo. Investigator notes stay hidden.</string>
+    <string name="concern_narrative_label">What happened?</string>
+    <string name="action_submit_concern">Submit concern</string>
+    <string name="action_raise_concern">Raise a concern</string>
 </resources>
