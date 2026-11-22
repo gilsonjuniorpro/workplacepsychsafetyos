@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.workplacepsychsafetyos.core.demo.DemoSessionViewModel
 import com.workplacepsychsafetyos.core.demo.domain.DemoProfile
+import com.workplacepsychsafetyos.feature.employee.EmployeeHomeRoute
 import com.workplacepsychsafetyos.feature.profileselection.ProfileSelectionRoute
 import com.workplacepsychsafetyos.feature.rolehub.RoleHubRoute
 
@@ -59,8 +60,7 @@ fun WpsoNavHost(
             ProfileSelectionRoute(onProfileChosen = ::navigateToProfile)
         }
         composable<EmployeeHubRoute> {
-            RoleHubRoute(
-                profile = DemoProfile.EMPLOYEE,
+            EmployeeHomeRoute(
                 onSwitchProfile = ::switchProfile,
             )
         }
