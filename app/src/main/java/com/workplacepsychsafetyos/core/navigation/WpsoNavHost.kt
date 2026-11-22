@@ -21,6 +21,7 @@ import com.workplacepsychsafetyos.feature.employee.pulse.PulseCheckInRoute as Pu
 import com.workplacepsychsafetyos.feature.profileselection.ProfileSelectionRoute
 import com.workplacepsychsafetyos.feature.hr.HrCaseDetailRoute as HrCaseDetailScreen
 import com.workplacepsychsafetyos.feature.hr.HrCaseInboxRoute
+import com.workplacepsychsafetyos.feature.legal.LegalQueueRoute
 import com.workplacepsychsafetyos.feature.manager.ManagerDashboardRoute
 import com.workplacepsychsafetyos.feature.rolehub.RoleHubRoute
 
@@ -103,10 +104,7 @@ fun WpsoNavHost(
             )
         }
         composable<LegalHubRoute> {
-            RoleHubRoute(
-                profile = DemoProfile.LEGAL,
-                onSwitchProfile = ::switchProfile,
-            )
+            LegalQueueRoute(onSwitchProfile = ::switchProfile)
         }
     }
 }

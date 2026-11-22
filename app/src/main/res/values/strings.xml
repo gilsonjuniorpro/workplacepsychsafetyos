@@ -63,4 +63,9 @@
     <string name="hr_case_detail_status">Status %1$s · employee-safe: %2$s</string>
     <string name="action_case_in_progress">Mark in progress</string>
     <string name="action_escalate_legal">Escalate to Legal</string>
+    <string name="legal_queue_supporting">Escalated cases only. Apply legal hold for retention demos.</string>
+    <string name="legal_queue_empty">No escalated Legal cases for this tenant.</string>
+    <string name="legal_case_row">%1$s · legalHold=%2$s</string>
+    <string name="action_apply_legal_hold">Apply legal hold</string>
+    <string name="action_release_legal_hold">Release legal hold</string>
 </resources>
