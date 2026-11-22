@@ -68,7 +68,10 @@ fun WpsoNavHost(
             AboutScreen(onBack = { navController.popBackStack() })
         }
         composable<ProfileSelectionRoute> {
-            ProfileSelectionRoute(onProfileChosen = ::navigateToProfile)
+            ProfileSelectionRoute(
+                onProfileChosen = ::navigateToProfile,
+                onOpenAbout = { navController.navigate(AboutRoute) },
+            )
         }
         composable<EmployeeHubRoute> {
             EmployeeHomeRoute(

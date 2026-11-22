@@ -100,6 +100,15 @@ class InMemoryCaseRepository @Inject constructor() : CaseRepository {
 internal object CaseSeeds {
     val cases: List<SafetyCase> = listOf(
         SafetyCase(
+            id = "case-northwind-1",
+            tenantId = "tenant-tech-scaleup",
+            teamId = "team-platform",
+            type = CaseType.CLIMATE_INVESTIGATION,
+            status = CaseStatus.NEW,
+            title = "Platform speak-up risk follow-up",
+            employeeSafeStatus = "Received by HR",
+        ),
+        SafetyCase(
             id = "case-support-1",
             tenantId = "tenant-support-desk",
             teamId = "team-tier1",

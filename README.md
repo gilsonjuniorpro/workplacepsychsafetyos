@@ -22,19 +22,58 @@ Educational demo only. Not a medical, legal, or compliance product. Not for real
 
 ## Seeded tenants
 
-- Northwind Tech Scale-up (k=5)
+- Northwind Tech Scale-up (k=5, seeded HR case on Platform team)
 - Harbor Warehouse Ops (k=8, small team for below-k demos)
-- Brightline Support Desk (k=3, seeded HR case)
+- Brightline Support Desk (k=3, additional seeded HR case)
+
+## Screenshots
+
+Captured on a Pixel 9 Pro XL emulator (`docs/screenshots/`). All images render at the same width in columns.
+
+| Profile & About | Employee home | Pulse check-in |
+| --- | --- | --- |
+| <img src="docs/screenshots/01-profile-selection.png" width="280" alt="Profile selection"/> | <img src="docs/screenshots/03-employee-home.png" width="280" alt="Employee home"/> | <img src="docs/screenshots/04-pulse-checkin.png" width="280" alt="Anonymous pulse check-in"/> |
+
+| Raise concern | Pulse history | About |
+| --- | --- | --- |
+| <img src="docs/screenshots/05-raise-concern.png" width="280" alt="Raise a concern"/> | <img src="docs/screenshots/06-pulse-history.png" width="280" alt="Personal pulse history"/> | <img src="docs/screenshots/02-about-demo.png" width="280" alt="About this demo"/> |
+
+| Manager | HR inbox | HR case detail |
+| --- | --- | --- |
+| <img src="docs/screenshots/07-manager-dashboard.png" width="280" alt="Manager dashboard"/> | <img src="docs/screenshots/08-hr-inbox.png" width="280" alt="HR case inbox"/> | <img src="docs/screenshots/09-hr-case-detail.png" width="280" alt="HR case detail"/> |
+
+| Legal queue |  |  |
+| --- | --- | --- |
+| <img src="docs/screenshots/10-legal-queue.png" width="280" alt="Legal queue"/> |  |  |
+
+Refresh captures (device/emulator required):
+
+```bash
+./scripts/capture-demo-screenshots.sh
+```
+
+| File | Screen |
+|------|--------|
+| `docs/screenshots/01-profile-selection.png` | Demo profile selection |
+| `docs/screenshots/02-about-demo.png` | About / presentation script |
+| `docs/screenshots/03-employee-home.png` | Employee · pulse due |
+| `docs/screenshots/04-pulse-checkin.png` | Employee · anonymous check-in |
+| `docs/screenshots/05-raise-concern.png` | Employee · raise a concern |
+| `docs/screenshots/06-pulse-history.png` | Employee · personal history |
+| `docs/screenshots/07-manager-dashboard.png` | Manager · aggregates & signals |
+| `docs/screenshots/08-hr-inbox.png` | HR · case inbox |
+| `docs/screenshots/09-hr-case-detail.png` | HR · case detail |
+| `docs/screenshots/10-legal-queue.png` | Legal · escalated queue |
 
 ## Live presentation script (~5–7 min)
 
-1. Employee submits anonymous pulse with high burnout / retaliation scores.
-2. Manager dashboard shows elevated signals and k-threshold messaging.
-3. HR opens/escalates a case.
-4. Legal applies hold and exports audit pack stub.
-5. Toggle directory sync failure via demo network simulator (when controls are shown).
-6. Switch language EN → pt-BR/es/fr.
-7. Reset demonstration.
+1. Open **About / presentation script**, then choose **Employee**.
+2. Submit an anonymous pulse with high burnout / retaliation scores.
+3. Switch to **Manager** — aggregates stay hidden under k until enough responses; risk signals appear when elevated.
+4. Switch to **HR** — open the seeded Platform case, mark in progress, escalate to Legal.
+5. Switch to **Legal** — apply legal hold and export the audit pack stub.
+6. Switch language EN → pt-BR/es/fr (system locale).
+7. Reset demonstration from profile selection.
 
 ## Architecture
 
@@ -68,11 +107,7 @@ Instrumented tests (device/emulator required):
 
 Default English (`values/`). Additional packs: `values-pt-rBR`, `values-es`, `values-fr`.
 
-## Screenshots
-
-Add captures under `docs/screenshots/` with `./scripts/capture-demo-screenshots.sh` when a device is available.
-
 ## Roadmap
 
-Phase 1 remaining polish: fuller locale coverage, screenshot gallery, deep links, local notifications.
+Phase 1 remaining polish: fuller locale coverage, deep-link intent filters, local notifications.
 Phase 2: real SSO/HRIS/multi-tenant API behind the same contracts.
