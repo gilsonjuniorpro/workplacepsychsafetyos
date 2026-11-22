@@ -10,7 +10,11 @@
     <string name="demo_profile_legal">Legal</string>
     <string name="demo_profile_loading">Loading demo profile</string>
     <string name="action_switch_demo_profile">Switch demo profile</string>
+    <string name="action_cycle_demo_tenant">Cycle demo tenant</string>
     <string name="action_reset_demo">Reset demonstration</string>
+    <string name="demo_org_loading">Loading organization snapshot</string>
+    <string name="demo_org_snapshot_title">Organization snapshot</string>
+    <string name="demo_org_snapshot_body">%1$s · %2$s · headcount %3$s · k=%4$d · retention %5$d days\nTeam: %6$s (%7$d people)</string>
     <string name="employee_hub_title">Employee experience</string>
     <string name="employee_hub_supporting">Coming next: anonymous pulse check-ins, personal history, and raise-a-concern status.</string>
     <string name="manager_hub_title">Manager experience</string>
