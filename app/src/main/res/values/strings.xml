@@ -77,4 +77,10 @@
     <string name="about_disclaimer">Educational demo only. Not a medical, legal, or compliance product. Not for real workplace investigations or clinical use.</string>
     <string name="about_presentation_script">Live loop: Employee anonymous pulse → Manager aggregates/k-threshold → escalate to HR case → Legal hold → export audit pack → cycle language → reset demo.</string>
     <string name="action_open_about">About / presentation script</string>
+    <string name="sso_stub_title">SSO stub</string>
+    <string name="sso_stub_supporting">No real IdP. Simulate login success or failure for demos.</string>
+    <string name="action_sso_success">Simulate SSO success</string>
+    <string name="action_sso_failure">Simulate SSO failure (401)</string>
+    <string name="sso_stub_success">SSO success (simulated)</string>
+    <string name="sso_stub_failure">SSO unauthorized (401 simulated)</string>
 </resources>
