@@ -19,6 +19,7 @@ import com.workplacepsychsafetyos.feature.employee.EmployeeHomeRoute
 import com.workplacepsychsafetyos.feature.employee.history.PulseHistoryRoute as PulseHistoryScreen
 import com.workplacepsychsafetyos.feature.employee.pulse.PulseCheckInRoute as PulseCheckInScreen
 import com.workplacepsychsafetyos.feature.profileselection.ProfileSelectionRoute
+import com.workplacepsychsafetyos.feature.hr.HrCaseInboxRoute
 import com.workplacepsychsafetyos.feature.manager.ManagerDashboardRoute
 import com.workplacepsychsafetyos.feature.rolehub.RoleHubRoute
 
@@ -92,9 +93,9 @@ fun WpsoNavHost(
             ManagerDashboardRoute(onSwitchProfile = ::switchProfile)
         }
         composable<HrHubRoute> {
-            RoleHubRoute(
-                profile = DemoProfile.HR,
+            HrCaseInboxRoute(
                 onSwitchProfile = ::switchProfile,
+                onOpenCase = { /* detail arrives in a follow-up PR */ },
             )
         }
         composable<LegalHubRoute> {
