@@ -39,3 +39,6 @@ fun NavController.navigateToProfileHub(profile: DemoProfile) {
 
 @Serializable
 data object RaiseConcernRoute
+
+@Serializable
+data object AboutRoute
