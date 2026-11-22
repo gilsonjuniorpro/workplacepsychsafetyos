@@ -25,6 +25,9 @@ data class PulseCheckInRoute(val campaignId: String)
 @Serializable
 data object PulseHistoryRoute
 
+@Serializable
+data class HrCaseDetailRoute(val caseId: String)
+
 fun NavController.navigateToProfileHub(profile: DemoProfile) {
     when (profile) {
         DemoProfile.EMPLOYEE -> navigate(EmployeeHubRoute) { launchSingleTop = true }

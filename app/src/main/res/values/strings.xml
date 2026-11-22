@@ -58,4 +58,9 @@
     <string name="hr_inbox_supporting">Triage risk queues and open cases for the active tenant.</string>
     <string name="hr_inbox_empty">No HR cases for this tenant yet.</string>
     <string name="hr_case_row">%1$s · %2$s</string>
+    <string name="hr_case_detail_title">Case detail</string>
+    <string name="hr_case_detail_missing">Case not found for this tenant.</string>
+    <string name="hr_case_detail_status">Status %1$s · employee-safe: %2$s</string>
+    <string name="action_case_in_progress">Mark in progress</string>
+    <string name="action_escalate_legal">Escalate to Legal</string>
 </resources>
