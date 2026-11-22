@@ -1,0 +1,10 @@
+package com.workplacepsychsafetyos.core.pulse.domain
+
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Pulse campaigns and personal due-state for the offline demo mock.
+ */
+interface PulseRepository {
+    fun observePulseDue(tenantId: String, teamId: String, employeeId: String): Flow<PulseDue?>
+}
