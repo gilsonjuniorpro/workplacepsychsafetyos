@@ -66,3 +66,14 @@ data class PulseDue(
     val campaign: PulseCampaign,
     val alreadySubmitted: Boolean,
 )
+
+/**
+ * Employee-only history row. Never includes peer identities.
+ */
+data class PersonalPulseHistoryItem(
+    val submissionId: String,
+    val campaignId: String,
+    val campaignTitle: String,
+    val mode: PulseMode,
+    val averageScore: Double,
+)
